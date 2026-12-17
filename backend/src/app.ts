@@ -3,12 +3,14 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import { PORT, ORIGIN_ALLOW, DB_ADDRESS } from './config';
 import productRouter from './routes/product';
+import orderRouter from './routes/order';
 
 const app = express();
 
 app.use(cors({ origin: ORIGIN_ALLOW }));
 app.use(express.json());
 app.use('/product', productRouter);
+app.use('/order', orderRouter);
 
 app.get('/', (req, res) => {
   res.json({ message: 'Сервер работает, автоперезапуск настроен' });
