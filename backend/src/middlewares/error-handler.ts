@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { isCelebrateError } from 'celebrate';
 import BadRequestError from '../errors/bad-request-error';
 import NotFoundError from '../errors/not-found-error';
 import ConflictError from '../errors/conflict-error';
@@ -11,6 +12,13 @@ export default function errorHandler(
 ): void {
   if (res.headersSent) {
     next(error);
+    return;
+  }
+
+  if (isCelebrateError(error)) {
+    res.status(400).send({
+      message: 'Переданы некорректные данные запроса',
+    });
     return;
   }
 

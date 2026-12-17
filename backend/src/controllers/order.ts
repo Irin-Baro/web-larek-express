@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Request, Response, NextFunction } from 'express';
 import Product from '../models/product';
-import { isValidOrder } from '../utils/validate-order';
+import { IOrder } from '../types/order';
 import BadRequestError from '../errors/bad-request-error';
 
 export const createOrder = async (
@@ -9,12 +9,7 @@ export const createOrder = async (
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
-  const order: unknown = req.body;
-
-  if (!isValidOrder(order)) {
-    next(new BadRequestError('Переданы некорректные данные заказа'));
-    return;
-  }
+  const order = req.body as IOrder;
 
   try {
     const itemIds = order.items.map((id) => id.toLowerCase());
