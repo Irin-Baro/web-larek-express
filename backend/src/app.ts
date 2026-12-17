@@ -11,18 +11,19 @@ const app = express();
 
 app.use(cors({ origin: ORIGIN_ALLOW }));
 app.use(express.json());
+
 app.use('/product', productRouter);
 app.use('/order', orderRouter);
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Сервер работает, автоперезапуск настроен' });
+});
 
 app.use((req, res, next) => {
   next(new NotFoundError('Маршрут не найден'));
 });
 
 app.use(errorHandler);
-
-app.get('/', (req, res) => {
-  res.json({ message: 'Сервер работает, автоперезапуск настроен' });
-});
 
 mongoose.connect(DB_ADDRESS)
   .then(() => {
