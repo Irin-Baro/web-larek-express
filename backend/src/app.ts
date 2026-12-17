@@ -1,0 +1,26 @@
+import express from 'express';
+import cors from 'cors';
+import mongoose from 'mongoose';
+import { PORT, ORIGIN_ALLOW, DB_ADDRESS } from './config';
+
+const app = express();
+
+app.use(cors({ origin: ORIGIN_ALLOW }));
+app.use(express.json());
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Сервер работает, автоперезапуск настроен' });
+});
+
+mongoose.connect(DB_ADDRESS)
+  .then(() => {
+    console.log('Подключение к MongoDB установлено');
+
+    app.listen(PORT, () => {
+      console.log(`Сервер запущен на http://localhost:${PORT}`);
+    });
+  })
+  .catch((error: unknown) => {
+    console.error('Ошибка подключения к MongoDB:', error);
+    process.exitCode = 1;
+  });
