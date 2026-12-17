@@ -1,18 +1,18 @@
 import { randomUUID } from 'node:crypto';
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import Product from '../models/product';
 import { isValidOrder } from '../utils/validate-order';
+import BadRequestError from '../errors/bad-request-error';
 
 export const createOrder = async (
   req: Request,
   res: Response,
+  next: NextFunction,
 ): Promise<void> => {
   const order: unknown = req.body;
 
   if (!isValidOrder(order)) {
-    res.status(400).send({
-      message: 'Переданы некорректные данные заказа',
-    });
+    next(new BadRequestError('Переданы некорректные данные заказа'));
     return;
   }
 
@@ -25,9 +25,7 @@ export const createOrder = async (
     });
 
     if (products.length !== uniqueIds.length) {
-      res.status(400).send({
-        message: 'Один или несколько товаров не найдены',
-      });
+      next(new BadRequestError('Один или несколько товаров не найдены'));
       return;
     }
 
@@ -35,9 +33,9 @@ export const createOrder = async (
 
     for (const product of products) {
       if (product.price === null || product.price === undefined) {
-        res.status(400).send({
-          message: 'Один или несколько товаров недоступны для покупки',
-        });
+        next(new BadRequestError(
+          'Один или несколько товаров недоступны для покупки',
+        ));
         return;
       }
 
@@ -50,9 +48,9 @@ export const createOrder = async (
     );
 
     if (total !== order.total) {
-      res.status(400).send({
-        message: 'Сумма заказа не совпадает со стоимостью товаров',
-      });
+      next(new BadRequestError(
+        'Сумма заказа не совпадает со стоимостью товаров',
+      ));
       return;
     }
 
@@ -61,10 +59,6 @@ export const createOrder = async (
       total,
     });
   } catch (error: unknown) {
-    console.error('Ошибка оформления заказа:', error);
-
-    res.status(500).send({
-      message: 'Не удалось оформить заказ',
-    });
+    next(error);
   }
 };
