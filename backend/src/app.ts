@@ -7,8 +7,11 @@ import productRouter from './routes/product';
 import orderRouter from './routes/order';
 import NotFoundError from './errors/not-found-error';
 import errorHandler from './middlewares/error-handler';
+import { requestLogger, errorLogger } from './middlewares/logger';
 
 const app = express();
+
+app.use(requestLogger);
 
 app.use(cors({ origin: ORIGIN_ALLOW }));
 app.use(express.json());
@@ -25,6 +28,7 @@ app.use((req, res, next) => {
   next(new NotFoundError('Маршрут не найден'));
 });
 
+app.use(errorLogger);
 app.use(errorHandler);
 
 mongoose.connect(DB_ADDRESS)
