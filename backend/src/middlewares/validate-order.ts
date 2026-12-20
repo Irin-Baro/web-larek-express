@@ -1,6 +1,6 @@
 import { celebrate, Joi, Segments } from 'celebrate';
 
-export const validateOrder = celebrate({
+const validateOrder = celebrate({
   [Segments.BODY]: Joi.object({
     payment: Joi.string().valid('card', 'online').required(),
     email: Joi.string().email({ tlds: { allow: false } }).required(),
@@ -15,3 +15,5 @@ export const validateOrder = celebrate({
       .required(),
   }).required(),
 });
+
+export default validateOrder;

@@ -4,7 +4,7 @@ import Product from '../models/product';
 import { IOrder } from '../types/order';
 import BadRequestError from '../errors/bad-request-error';
 
-export const createOrder = async (
+const createOrder = async (
   req: Request,
   res: Response,
   next: NextFunction,
@@ -24,18 +24,23 @@ export const createOrder = async (
       return;
     }
 
-    const prices = new Map<string, number>();
+    const hasUnavailableProduct = products.some(
+      (product) => product.price === null || product.price === undefined,
+    );
 
-    for (const product of products) {
-      if (product.price === null || product.price === undefined) {
-        next(new BadRequestError(
-          'Один или несколько товаров недоступны для покупки',
-        ));
-        return;
-      }
-
-      prices.set(product._id.toString(), product.price);
+    if (hasUnavailableProduct) {
+      next(new BadRequestError(
+        'Один или несколько товаров недоступны для покупки',
+      ));
+      return;
     }
+
+    const prices = new Map<string, number>(
+      products.map((product) => [
+        product._id.toString(),
+        product.price ?? 0,
+      ]),
+    );
 
     const total = itemIds.reduce(
       (sum, id) => sum + (prices.get(id) ?? 0),
@@ -57,3 +62,5 @@ export const createOrder = async (
     next(error);
   }
 };
+
+export default createOrder;

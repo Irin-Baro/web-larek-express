@@ -20,11 +20,11 @@ app.use(express.static(path.join(__dirname, '../public')));
 app.use('/product', productRouter);
 app.use('/order', orderRouter);
 
-app.get('/', (req, res) => {
+app.get('/', (_req, res) => {
   res.json({ message: 'Сервер работает, автоперезапуск настроен' });
 });
 
-app.use((req, res, next) => {
+app.use((_req, _res, next) => {
   next(new NotFoundError('Маршрут не найден'));
 });
 

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { getProducts, createProduct } from '../controllers/product';
-import { validateProduct } from '../middlewares/validate-product';
+import validateProduct from '../middlewares/validate-product';
 
 const router = Router();
 

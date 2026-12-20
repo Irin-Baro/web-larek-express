@@ -6,7 +6,7 @@ import ConflictError from '../errors/conflict-error';
 
 export default function errorHandler(
   error: unknown,
-  req: Request,
+  _req: Request,
   res: Response,
   next: NextFunction,
 ): void {

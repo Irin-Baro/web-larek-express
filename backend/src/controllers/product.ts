@@ -4,7 +4,7 @@ import Product from '../models/product';
 import BadRequestError from '../errors/bad-request-error';
 import ConflictError from '../errors/conflict-error';
 
-export const getProducts = async (
+const getProducts = async (
   _req: Request,
   res: Response,
   next: NextFunction,
@@ -21,13 +21,15 @@ export const getProducts = async (
   }
 };
 
-export const createProduct = async (
+const createProduct = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
   try {
-    const { title, image, category, description, price } = req.body;
+    const {
+      title, image, category, description, price,
+    } = req.body;
 
     const product = await Product.create({
       title,
@@ -56,3 +58,5 @@ export const createProduct = async (
     next(error);
   }
 };
+
+export { getProducts, createProduct };
