@@ -15,7 +15,7 @@ app.use(requestLogger);
 
 app.use(cors({ origin: ORIGIN_ALLOW }));
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/product', productRouter);
 app.use('/order', orderRouter);
