@@ -1,7 +1,7 @@
 {
   "name": "weblarek_backend",
   "version": "1.0.0",
-  "description": "< Добавьте описание проекта в свободной форме >",
+  "description": "Учебный проект - бэкенд интернет-магазина 'Веб-ларёк' на Express, TypeScript и MongoDB",
   "main": "dist/app.js",
   "scripts": {
     "lint": "eslint \"src/**/*.ts\"",
@@ -10,13 +10,12 @@
     "start": "ts-node src/app.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "< Укажите здесь автора работы >",
+  "author": "Ирина Баронская",
   "license": "ISC",
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^4.17.21",
     "@types/node": "^20.12.7",
-    "@types/validator": "^13.11.9",
     "@typescript-eslint/eslint-plugin": "8.74.0",
     "@typescript-eslint/parser": "8.74.0",
     "eslint": "8.57.1",
@@ -33,7 +32,6 @@
     "express": "^4.19.2",
     "express-winston": "^4.2.0",
     "mongoose": "^8.3.2",
-    "validator": "^13.11.0",
     "winston": "^3.19.0"
   }
 }
