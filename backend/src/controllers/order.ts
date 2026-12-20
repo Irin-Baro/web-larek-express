@@ -49,7 +49,7 @@ export const createOrder = async (
       return;
     }
 
-    res.status(201).send({
+    res.status(200).send({
       id: randomUUID(),
       total,
     });
